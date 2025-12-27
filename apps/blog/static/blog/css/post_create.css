@@ -1,0 +1,188 @@
+/* === Общая структура === */
+.main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.form-title {
+    font-size: 1.875rem; /* 30px */
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.post-form {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    padding: 2rem 3rem;
+}
+
+/* === Группа поля: лейбл + инпут + ошибка === */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* === Лейблы (чуть больше отступ вниз) === */
+.post-form label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.5rem; /* ← увеличено с 0.5rem до 0.75rem */
+}
+
+/* === Общие стили полей === */
+.form-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.form-field:focus {
+    border-color: #1abc9c;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.15);
+}
+
+/* === Селекты === */
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0h-.056a1 1 0 0 1 .872 1.357l-4.796 5.482a1 1 0 0 1-1.48 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+}
+
+.django-ckeditor-widget {
+    width: 100%;
+}
+
+/* === Текстовые поля === */
+.textarea-desc {
+    height: 80px;
+    resize: none;
+}
+
+.textarea-text {
+    height: 350px;
+    resize: none;
+}
+
+/* === Поле загрузки файла (thumbnail) — просто и честно === */
+.form-file {
+    padding: 0.5rem 1rem;
+    border-style: dashed;
+}
+
+/* Firefox: убираем стандартную кнопку "Обзор..." */
+.form-file::-webkit-file-upload-button {
+    margin-right: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    color: #1d4ed8;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.form-file::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    color: #1d4ed8;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.form-file:hover::-webkit-file-upload-button,
+.form-file:hover::file-selector-button {
+    background: #bfdbfe;
+}
+
+/* === Ошибки === */
+.form-error {
+    color: #e11d48;
+    font-size: 0.875rem;
+    margin-top: 0.375rem;
+    padding-left: 0.5rem;
+}
+
+.form-error::before {
+    content: "⚠️ ";
+    margin-right: 4px;
+}
+
+/* === Кнопка === */
+.form-button {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #1abc9c;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(26, 188, 156, 0.3);
+}
+
+.form-button:hover {
+    background: #16a085;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(26, 188, 156, 0.4);
+}
+
+.form-button:active {
+    transform: translateY(0);
+}
+
+/* === Чекбокс "Закрепить" — лейбл и input в одной строке === */
+/* === ЖЁСТКОЕ выравнивание чекбокса fixed в одну строку (без изменения HTML) === */
+label[for="id_fixed"],
+#id_fixed {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+#id_fixed {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    accent-color: #1abc9c !important;
+    margin-left: 0.5rem !important; /* отступ ПОСЛЕ чекбокса */
+    transform: scale(1) !important;
+}
+
+
+/* === Адаптив === */
+@media (max-width: 600px) {
+    .post-form {
+        padding: 1.5rem;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+    }
+
+    .form-field {
+        padding: 0.65rem;
+        font-size: 0.95rem;
+    }
+}

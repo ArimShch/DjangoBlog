@@ -1,0 +1,19 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'blog/css/error_page.css' %}">
+{% endblock style %}
+
+{% block main %}
+<main class="main">
+    <div class="error_message">
+        {{ error_message }}
+    </div>
+    <div class="link_to_home">
+        <a href="{% url 'home' %}">
+            Вернуться на главную
+        </a>
+    </div>
+</main>
+{% endblock main %}

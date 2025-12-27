@@ -1,0 +1,36 @@
+{% load mptt_tags %}
+
+
+<div class="sidebar_categories">
+    <div class="sidebar_head">Категории</div>
+    <div class="sidebar_body">
+        {% full_tree_for_model blog.Category as categories %}
+        <ul class="sidebar_ul">
+            {% recursetree categories %}
+                <li class="sidebar_li">
+                    <a class="categories_a" href="{{ node.get_absolute_url }}">{{ node.title }}</a>
+                </li>
+
+                {% if not node.is_leaf_node %}
+                    <ul class="sidebar_ul">
+                        {{ children }}
+                    </ul>
+                {% endif %}
+            {% endrecursetree %}
+        </ul>
+    </div>
+</div>
+<div class="sidebar_users">
+    <div class="sidebar_head">Топ авторов</div>
+    <div class="sidebar_body">
+        <ul class="sidebar_ul">
+            {% for user in post_user_count %}
+                <li class="sidebar_li">
+                    <a class="user_a" href="{{ user.profile.get_absolute_url }}">
+                        {{ forloop.counter }}. {{ user.username }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

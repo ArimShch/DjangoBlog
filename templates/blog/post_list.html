@@ -1,0 +1,101 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'blog/css/post_list.css' %}">
+{% endblock style %}
+
+{% block main %}
+<div class="layout">
+    <main class="main">
+        <form method="GET" class="search-form">
+            <div class="search-field">
+                {{ search_form.search }}
+                <img src="{% static 'blog/image/search_icon.png' %}" 
+                     alt="Поиск"
+                     class="search-icon">
+                <div class="form-error">{{ search_form.search.errors|join:", " }}</div>
+            </div>
+        </form>
+
+        {% if search %}
+        <div class="search-text">
+            <p class="search">{{ search }}</p>
+        </div>
+        {% endif %}
+
+        {% if tag %}
+            <div class="search-tag">
+                <p class="tag">{{ tag }}</p>
+            </div>
+        {% elif category %}
+            <div class="search-category">
+                {% if not category.parent %}
+                    <p class="category">{{ category }}</p>
+                {% else %}
+                    <p class="category">{{ category.parent.title }} → {{ category.title }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% for post in posts %}
+            <article class="post">
+                <a href="{{ post.get_absolute_url }}" class="post_link">
+                    <div class="post_image">
+                        {% if post.thumbnail %}
+                            <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
+                        {% else %}
+                            <div class="post_image_placeholder">
+                                <span>🖼️</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="post_content">
+                        <div class="post_categories">  
+                            {% if post.category.parent %}
+                                <span class="post_category">{{ post.category.parent.title }}</span>
+                            {% endif %}
+                            <span class="post_category">{{ post.category.title }}</span>
+                        </div>
+                        <h2 class="post_title">{{ post.title|truncatechars:68 }}</h2>
+                        <p class="post_description">{{ post.description|striptags|truncatechars:200 }}</p>
+                        <div class="post_meta">
+                            <span class="post_author">{{ post.author.username }}</span>
+                            <time class="post_date" datetime="{{ post.create|date:'c' }}">
+                                {{ post.create|date:"d M Y, H:i" }}
+                            </time>
+                            <div class="post-rating">
+                                    {% if post.sum_likes > 0 %}
+                                        <svg class="rating-icon rating-icon--up" viewBox="0 0 24 24" width="16" height="16">
+                                            <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/>
+                                        </svg> 
+                                        <span class="rating-value">+{{ post.sum_likes }}</span>
+                                    {% elif post.sum_likes < 0 %}
+                                        <svg class="rating-icon rating-icon--down" viewBox="0 0 24 24" width="16" height="16">
+                                        <path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <span class="rating-value">{{ post.sum_likes }}</span>
+                                    {% else %}
+                                        <svg class="rating-icon rating-icon--zero" viewBox="0 0 24 24" width="16" height="16">
+                                        <path d="M12 3L3 12l9 9 9-9-9-9z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <span class="rating-value">0</span>
+                                    {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </article>
+        {% empty %}
+            <p class="no_posts">Пока нет ни одного поста.</p>
+        {% endfor %}
+
+        {% include 'blog/pagination.html' %}
+        
+    </main>
+
+    <aside class="sidebar">
+        {% include 'blog/sidebar.html' %}
+    </aside>
+</div>
+{% endblock %}

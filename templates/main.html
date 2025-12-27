@@ -1,0 +1,92 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} {% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'blog/css/main.css' %}">
+    {% block style %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <a href="/" class="header__logo">Blog</a>
+
+            <!-- Навигация для всех -->
+            <nav class="header__nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="/" class="nav__link">Главная</a></li>
+                    <li class="nav__item"><a href="/post/create/" class="nav__link">Создать статью</a></li>
+                </ul>
+            </nav>
+
+            <!-- Правая зона: гость / пользователь -->
+            <div class="header__auth">
+                {% if user.is_authenticated %}
+                    <!-- Выпадающее меню для авторизованного -->
+                    <div class="dropdown">
+                        <button class="dropdown__toggle" type="button" aria-expanded="false" aria-haspopup="true">
+                            <span class="dropdown__username">{{ user.username }}</span>
+                            <svg class="dropdown__arrow" width="12" height="12" viewBox="0 0 16 16">
+                                <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .872 1.357l-4.796 5.482a1 1 0 0 1-1.48 0z"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown__menu" role="menu" hidden>
+                            <li><a href="{{ user.profile.get_absolute_url }}" class="dropdown__item" role="menuitem">Мой профиль</a></li>
+                            <li><a href="{% url 'post_create' %}" class="dropdown__item" role="menuitem">Добавить статью</a></li>
+                            <li>
+                                <form method="POST" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <a href="#" class="dropdown__item dropdown__item--danger" role="menuitem" onclick="parentNode.submit();">Выход</a>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <!-- Ссылки для гостей -->
+                    <div class="auth-links">
+                        <a href="{% url 'login' %}" class="auth-link">Вход</a>
+                        <a href="{% url 'register' %}" class="auth-link auth-link--primary">Регистрация</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% include 'includes/messages.html' %}
+
+    {% block main %}
+    
+    {% endblock main %}
+
+    <!-- Скрипт выпадающего меню -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const dropdown = document.querySelector('.dropdown');
+        const toggle = dropdown?.querySelector('.dropdown__toggle');
+        const menu = dropdown?.querySelector('.dropdown__menu');
+
+        if (toggle && menu) {
+            toggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', !isExpanded);
+                menu.hidden = isExpanded;
+            });
+
+            // Закрыть при клике вне
+            document.addEventListener('click', () => {
+                if (toggle.getAttribute('aria-expanded') === 'true') {
+                    toggle.setAttribute('aria-expanded', 'false');
+                    menu.hidden = true;
+                }
+            });
+        }
+    });
+    </script>
+    <script src="{% static 'backend.js' %}"></script>
+    {% block scripts %}{% endblock scripts %}
+</body>
+</html>

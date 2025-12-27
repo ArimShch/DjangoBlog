@@ -1,0 +1,29 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'accounts/css/user_register.css' %}">
+{% endblock style %}
+
+{% block main %}
+    <main class="main">
+        <h4 class="edit-title">
+            Регистрация
+        </h4>
+        <form method="POST" enctype="multipart/form-data" class="user-form" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="form-button">Зарегистрироваться</button>
+        </form>
+    </main>
+{% endblock %}

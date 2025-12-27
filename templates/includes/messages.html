@@ -1,0 +1,17 @@
+<!-- includes/messages.html -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="message message--{{ message.tags }}">
+            {% if 'success' in message.tags %}
+                <span class="message-icon">✅</span>
+            {% elif 'error' in message.tags %}
+                <span class="message-icon">❌</span>
+            {% elif 'warning' in message.tags %}
+                <span class="message-icon">⚠️</span>
+            {% else %}
+                <span class="message-icon">ℹ️</span>
+            {% endif %}
+            <p class="message-text">{{ message }}</p>
+        </div>
+    {% endfor %}
+{% endif %}

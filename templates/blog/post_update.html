@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'blog/css/post_create.css' %}">
+{% endblock style %}
+
+{% block main %}
+<main class="main">
+    <h4 class="form-title">
+        Редактирование статьи: {{ post.title }}
+    </h4>
+    <form method="POST" enctype="multipart/form-data" class="post-form">
+        {% csrf_token %}
+        {{ form.media }}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="form-button">
+            Обновить статью
+        </button>
+    </form>
+</main>
+{% endblock %}

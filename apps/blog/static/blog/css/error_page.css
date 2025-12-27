@@ -1,0 +1,71 @@
+/* === Центрирование контейнера === */
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+/* === Сообщение об ошибке === */
+.error_message {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    max-width: 600px;
+}
+
+/* Усиление для серьёзных ошибок (опционально) */
+.error_message::before {
+    content: "⚠️ ";
+    margin-right: 8px;
+}
+
+/* === Ссылка "Вернуться на главную" === */
+.link_to_home {
+    margin-top: 1rem;
+}
+
+.link_to_home a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    background: #1abc9c;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(26, 188, 156, 0.25);
+}
+
+.link_to_home a:hover {
+    background: #16a085;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(26, 188, 156, 0.35);
+}
+
+.link_to_home a::before {
+    content: "🏠";
+}
+
+/* === Адаптив === */
+@media (max-width: 600px) {
+    .error_message {
+        font-size: 1.25rem;
+    }
+
+    .link_to_home a {
+        width: 100%;
+        max-width: 300px;
+        padding: 0.85rem;
+        font-size: 1rem;
+    }
+}

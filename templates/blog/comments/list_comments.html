@@ -1,0 +1,61 @@
+{% load mptt_tags %}
+{% load static %}
+
+<div class="comments">
+    {% if comments_count.id__count != 0 %}
+    {% recursetree post.comments.all %}
+        <ul class="comment-ul" id="comment-thread-{{ node.pk }}">
+            <li class="comment-li">
+                <div class="comment">
+                    <div class="comment-meta">
+                        <a class="comment-profile-link" href="{{ node.author.profile.get_absolute_url }}">
+                            <img class="comment-prifle-avatar" src="{{ node.author.profile.avatar.url }}" alt="node.author">
+                            <h6 class="comment-prifle-username">{{ node.author.username }}</h6>
+                        </a>
+                        <time datetime="{{ comment.create|date:'c' }}">
+                            {{ node.time_create|date:"d M Y, H:i" }}
+                        </time>
+                    </div>
+                    <div class="comment-content">
+                        <p class="comment-text">{{ node.text }}</p>
+                    </div>
+                    <a class="btn-reply" 
+                        href="#commentForm" 
+                        data-comment-id="{{ node.pk }}"
+                        data-comment-username="{{ node.author.username }}"></a>
+                </div>
+            </li>
+            {% if not node.is_leaf_node %}
+                {{ children }}
+            {% endif %}
+        </ul>
+    {% endrecursetree %}
+    {% else %}
+        <p class="no-comment-text">Здесь пока нет ни одного комментария, вы можете стать первым!</p>
+    {% endif %}
+</div>
+
+{% if request.user.is_authenticated %}
+<div class="comment-form">
+    <h6 class="form-title">
+        Ваш Комментарий
+    </h6>
+    <form method="POST" id="commentForm" name="commentForm" data-post-id="{{ post.pk }}">
+        {% for field in form %}
+            <div class="form-group">
+                {{ field }}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button class="form-button" type="submit" id="commentSubmit">
+            Отправить
+        </button>
+    </form>
+</div>
+{% endif %}
+
+{% block scripts %}
+    <script src="{% static 'comments.js' %}"></script>
+{% endblock scripts %}

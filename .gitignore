@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.env.local
+.env.*
+!.env.example
+venv/
+.venv/
+*.sqlite3
+*.log
+.DS_Store
+/media/
+/static/

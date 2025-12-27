@@ -1,0 +1,39 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'accounts/css/profile_edit.css' %}">
+{% endblock style %}
+
+{% block main %}
+    <main class="main">
+        <h4 class="edit-title">
+            Изменение профиля
+        </h4>
+        <form method="POST" enctype="multipart/form-data" class="profile-form" novalidate>
+            {% csrf_token %}
+
+            <!-- Поля пользователя -->
+            {% for field in user_form %}
+                <div class="form-group">
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Поля профиля -->
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="form-button">Изменить</button>
+        </form>
+    </main>
+{% endblock %}

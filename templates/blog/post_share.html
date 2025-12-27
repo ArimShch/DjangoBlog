@@ -1,0 +1,32 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'blog/css/post_share.css' %}">
+{% endblock style %}
+
+{% block main %}
+<main class="main">
+    {% if status_sent %}
+        <p class="form-p">Статья успешно отправлена!</p>
+    {% endif %}
+    <h2 class="form-title">
+        Отправка статьи: «{{ post.title }}»
+    </h2>
+    <form method="POST" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {% for field in share_form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|join:", " }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="form-button">
+            Отправить
+        </button>
+    </form>
+</main>
+{% endblock %}

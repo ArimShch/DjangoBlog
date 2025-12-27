@@ -1,0 +1,80 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+    <link rel="stylesheet" href="{% static 'accounts/css/profile_detail.css' %}">
+{% endblock style %}
+
+{% block main %}
+    <main class="main">
+        <div class="main-profile">
+            {% if profile.user == request.user %}
+                <h2 class="profile-title">Мой профиль</h2>
+            {% else %}
+                <h2 class="profile-title">Профиль</h2>
+            {% endif %}
+
+            <div class="profile-image">
+                <img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}" class="profile-avatar">
+            </div>
+            <div class="profile-text">
+                <h4 class="profile-fullname">
+                    {{ profile.user.get_full_name }}
+                </h4>
+                {% if profile.is_online %}
+                <p class="profile-p">
+                    <span class="profile-span">🟢 В сети</span>
+                </p>
+                {% else %}
+                <p class="profile-p login">Был(а) 
+                    {% if profile.user.last_login %}
+                        <span class="profile-span">{{ profile.user.last_login|date:"d M Y, H:i" }}</span>
+                    {% else %}
+                        <span class="profile-span">недавно</span>
+                    {% endif %}
+                </p>
+                {% endif %}
+                <p class="profile-p">Имя пользователя <span class="profile-span">
+                    {{ profile.user.username }}
+                </span></p>
+                {% if profile.birth_date %}
+                    <p class="profile-p">Дата рождения <span class="profile-span">
+                        {{ profile.birth_date }}
+                    </span></p>
+                {% endif %}
+            </div>
+            {% if profile.user == request.user %}
+                <a class="profile-link-edit" href="{% url 'profile_edit' %}">Редактировать профиль</a>
+            {% endif %}
+        </div>
+        <div class="user-posts">
+            {% if user_posts %}
+                <h3 class="user-posts-title">Статьи пользователя</h3>
+                <div class="user-posts-grid">
+                    {% for post in user_posts %}
+                        <article class="user-post">
+                            <a href="{{ post.get_absolute_url }}" class="user-post-link">
+                                <div class="user-post-image">
+                                    {% if post.thumbnail %}
+                                        <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
+                                    {% else %}
+                                        <div class="user-post-placeholder" aria-hidden="true">📷</div>
+                                    {% endif %}
+                                </div>
+                                <div class="user-post-content">
+                                    <div class="user-post-meta">
+                                        <span class="user-post-category">{{ post.category.title }}</span>
+                                        <time class="user-post-date">{{ post.create|date:"d M" }}</time>
+                                    </div>
+                                    <h3 class="user-post-title">{{ post.title|truncatechars:39 }}</h3>
+                                </div>
+                            </a>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="user-posts-empty">Пользователь ещё не опубликовал ни одной статьи.</p>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}
